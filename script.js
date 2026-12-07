@@ -21,7 +21,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const card = document.querySelector('.hero-card');
   const flip = card.querySelector('.card-flip');
   const faces = [...flip.querySelectorAll('.card-face')];
-  let front = 0, angle = 0, first = true;
+  let front = 0, first = true;
 
   // Put content i on a face and play its chip animation
   function fill(face, i) {
@@ -35,14 +35,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const back = faces[1 - front];
     fill(back, i);
     back.classList.remove('active');
-    angle += 180;
-    flip.style.transform = `rotateY(${angle}deg)`;
     faces[front].classList.remove('active');
     faces[front].setAttribute('aria-hidden', 'true');
     back.removeAttribute('aria-hidden');
     front = 1 - front;
     back.classList.add('active');
-    dropChips(back, 380);   // start once the card is half-turned
+    dropChips(back, 120);   // chips rise in just after the crossfade starts
   }
   const DURATION = 3000;
   const n = tabs.length;
@@ -132,24 +130,6 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Click the card to flip to the next one
   card.addEventListener('click', () => step(1));
 
-  // Gentle tilt toward the cursor
-  if (!reduced && matchMedia('(hover: hover)').matches) {
-    let tiltQueued = false, lastE;
-    card.addEventListener('mousemove', (e) => {
-      lastE = e;
-      if (tiltQueued) return;
-      tiltQueued = true;
-      requestAnimationFrame(() => {
-        tiltQueued = false;
-        const r = card.getBoundingClientRect();
-        const x = (lastE.clientX - r.left) / r.width - 0.5;
-        const y = (lastE.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `rotateX(${-y * 10}deg) rotateY(${x * 12}deg)`;
-      });
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  }
-
   // Pause while the pointer is on the pills or the card
   [wrap, document.querySelector('.hero-stage')].forEach((el) => {
     el.addEventListener('mouseenter', () => wrap.classList.add('paused'));
@@ -164,82 +144,18 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(([e]) => hero.classList.toggle('offscreen', !e.isIntersecting)).observe(hero);
 })();
 
-/* ---------- Chip drop: simple rigid-body physics ----------
-   Chips fall from above the card under gravity, land bottom-first, bounce
-   a little, squash on impact and settle their tilt. Each landing also
-   jolts the chips already resting underneath. */
+/* ---------- Chip reveal: a quiet staggered fade-up (no bounce, tilt or squash) ---------- */
 function prepareDrop(face) {
   if (reduced) return;
-  cancelAnimationFrame(face._raf);
   clearTimeout(face._wait);
-  const box = face.querySelector('.chips');
-  face.querySelectorAll('.chip').forEach((el) => {
-    // distance from the card top to the chip's bottom, plus a margin, so it starts out of view
-    const lift = box.offsetTop + el.offsetTop + el.offsetHeight + 24;
-    el.style.transform = `translateY(${-lift}px)`;
-  });
+  face.querySelectorAll('.chip').forEach((el) => el.classList.remove('in'));
 }
 
 function dropChips(face, delay = 0) {
   if (reduced) return;
-  const G = 3200;                // gravity, px/s²
-  const BOUNCE = 0.32;           // restitution
-  const box = face.querySelector('.chips');
-  const chips = [...face.querySelectorAll('.chip')].reverse();   // bottom chip first
-  const s = chips.map((el, i) => ({
-    el,
-    y: -(box.offsetTop + el.offsetTop + el.offsetHeight + 24 + i * 40),
-    vy: 0,
-    start: i * 0.17,                              // stagger, seconds
-    rot: (Math.random() * 2 - 1) * 14,            // tilt while falling
-    vr: (Math.random() * 2 - 1) * 40,
-    sq: 0, vs: 0,                                 // squash spring
-    landed: false, done: false,
-  }));
-
+  const chips = [...face.querySelectorAll('.chip')];
   face._wait = setTimeout(() => {
-    let t = 0, last = performance.now();
-    const step = (now) => {
-      const dt = Math.min((now - last) / 1000, 1 / 30);
-      last = now; t += dt;
-      let settled = true;
-
-      s.forEach((c, i) => {
-        if (t < c.start) { settled = false; return; }
-
-        // vertical motion
-        if (!c.done) {
-          c.vy += G * dt;
-          c.y += c.vy * dt;
-          if (c.y >= 0 && c.vy > 0) {
-            const impact = c.vy;
-            c.y = 0;
-            c.vy = -impact * BOUNCE;
-            c.vs -= impact * 0.0011;                       // squash this chip
-            for (let k = 0; k < i; k++) s[k].vs -= impact * 0.00045 / (i - k); // jolt the ones below
-            if (!c.landed) { c.landed = true; c.vr += -c.rot * 6; }
-            if (Math.abs(c.vy) < 70) { c.vy = 0; c.done = true; }
-          }
-        }
-
-        // tilt: free spin in the air, damped spring back to level once landed
-        if (c.landed) { c.vr += (-260 * c.rot - 16 * c.vr) * dt; }
-        c.rot += c.vr * dt;
-
-        // squash spring
-        c.vs += (-900 * c.sq - 20 * c.vs) * dt;
-        c.sq += c.vs * dt;
-
-        if (!c.done || Math.abs(c.rot) > 0.05 || Math.abs(c.vr) > 0.5 || Math.abs(c.sq) > 0.001 || Math.abs(c.vs) > 0.01) settled = false;
-
-        const sy = 1 + c.sq, sx = 1 - c.sq * 0.6;
-        c.el.style.transform = `translateY(${c.y}px) rotate(${c.rot}deg) scale(${sx}, ${sy})`;
-      });
-
-      if (settled) { s.forEach((c) => { c.el.style.transform = ''; }); return; }
-      face._raf = requestAnimationFrame(step);
-    };
-    face._raf = requestAnimationFrame(step);
+    chips.forEach((el, k) => { el.style.transitionDelay = k * 70 + 'ms'; el.classList.add('in'); });
   }, delay);
 }
 

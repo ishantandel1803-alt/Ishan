@@ -7,6 +7,8 @@
 const TESTIMONIALS = [
   { quote: "Working with Ishan, I've come to appreciate his intuitive understanding of design. From a client's perspective, it's ideal when your designer not only understands the brief but consistently exceeds expectations without needing detailed instructions.", name: 'Chaitanya Pandit', role: 'Co-founder', company: 'EnableWealth', image: 'img/testimonials/chaitanya-pandit.jpg' },
   { quote: 'Ishan has a great design and UX sense. Very keen on experimenting and learning new things as well.', name: 'Badal Agrawal', role: 'Sr. Product Manager', company: 'CoinDCX (previously PM at Zoth)', image: 'img/testimonials/badal-agrawal.jpg' },
+  // DRAFT written for Sima: send her this exact text to approve before it goes live
+  { quote: "Ishan helped me build Future Founders Lab from the ground up. He designed everything people saw, from the posters and launch video to the event flow, for an AI hackathon backed by Canva, Lovable and Manus AI. He thinks like a founder: he spots what's missing and just builds it.", name: 'Sima Rahman-Huang', role: 'Founder', company: 'Culture Created & Culture Curated', image: '' },
   { quote: 'Ishan is inquisitive in nature and performs all his given tasks in perfection. He goes beyond what is expected and explores various solutions.', name: 'Jay Kiruthika', role: 'Senior Lecturer', company: 'Kingston University', image: 'img/testimonials/jay-kiruthika.jpg' },
 ];
 

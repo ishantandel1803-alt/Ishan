@@ -55,8 +55,8 @@ const FOLDERS = [
         { src: 'img/blinkspeak/blinkspeak-demo-wide-poster.jpg', video: 'img/blinkspeak/blinkspeak-demo-wide.mp4', caption: 'BlinkSpeak: the research, rebuilt as a browser app' },
         { src: 'img/blinkspeak/interface.jpg', caption: 'Live eye tracking, Morse buffer and decoded message', fit: 'contain' },
       ] },
-      { name: 'Events & competitions', note: 'Events I took part in', ratio: 1.05, size: 2.2, at: [0.38, 0.22], slides: [
-        { src: 'img/about/ring/01.jpg', caption: 'Bright Ideas finalist, Kingston University', pos: 'center 30%' },
+      { name: 'Events & competitions', subs: true, note: 'Events I took part in', ratio: 1.05, size: 2.2, at: [0.38, 0.22], slides: [
+        { src: 'img/about/ring/01.jpg', caption: '2× finalist · Bright Ideas, out of 900+ teams', pos: 'center 30%' },
         { src: 'img/about/ring/03.jpg', caption: 'Meta VR Innovation Day' },
       ] },
     ],

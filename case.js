@@ -14,6 +14,39 @@
     if (CASE.theme.fonts) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${CASE.theme.fonts}">`);
   }
 
+  // Optional brand loader: { video, poster (still for reduced motion), bg, until (seconds of video to play) }
+  // No poster on the video: it's the finished logo, so it would flash before the animation starts.
+  // Plays the logo animation full-screen, then fades into the case study. Click or any key skips it.
+  if (CASE.loader) {
+    const L = CASE.loader;
+    const el = document.createElement('div');
+    el.className = 'cs-loader';
+    el.style.setProperty('--loader-bg', L.bg || '#000');
+    el.setAttribute('role', 'presentation');
+    el.innerHTML = reduced || !L.video
+      ? `<img src="${L.poster}" alt="">`
+      : `<video src="${L.video}" muted autoplay playsinline preload="auto"></video>`;
+    document.body.appendChild(el);
+    document.documentElement.classList.add('cs-loading');
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      el.classList.add('out');
+      document.documentElement.classList.remove('cs-loading');
+      setTimeout(() => el.remove(), 600);
+    };
+    const v = el.querySelector('video');
+    const until = L.until || 3;
+    if (v) {
+      v.addEventListener('timeupdate', () => { if (v.currentTime >= until) { v.pause(); setTimeout(finish, 250); } });
+      v.addEventListener('ended', finish);
+      v.addEventListener('error', finish);
+    } else setTimeout(finish, 900);
+    setTimeout(finish, (until + 2.5) * 1000);   // safety net if the video stalls
+    el.addEventListener('click', finish);
+    addEventListener('keydown', finish, { once: true });
+  }
+
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rich = (t, tag = 'strong') => esc(t).replace(/\*(.+?)\*/g, `<${tag}>$1</${tag}>`);
   const eyebrow = (t) => (t ? `<p class="cs-eyebrow cs-reveal">${esc(t)}</p>` : '');
@@ -74,7 +107,7 @@
     // marquee: true loops the screens sideways (two copies of the set, so it never runs out)
     // (an odd-sized set is doubled first so the up/down stagger lines up where the loop restarts)
     showcase: (b) => b.marquee ? `
-      <section class="cs-sec cs-showcase cs-showcase--marquee">
+      <section class="cs-sec cs-showcase cs-showcase--marquee"${b.phoneWidth ? ` style="--cs-phone-w:${b.phoneWidth}"` : ''}>
         <div class="cs-marquee"><div class="cs-marquee-track">
           ${(b.images.length % 2 ? [...b.images, ...b.images] : b.images).map((im, i) => phone(i < b.images.length ? im : { ...im, label: '' }, i % 2 ? '' : 'is-low')).join('')}
           <div class="cs-marquee-copy" aria-hidden="true">${(b.images.length % 2 ? [...b.images, ...b.images] : b.images).map((im, i) => phone({ ...im, label: '' }, i % 2 ? '' : 'is-low')).join('')}</div>
@@ -114,6 +147,8 @@
     statement: (b) => `
       <section class="cs-sec cs-statement">
         ${eyebrow(b.eyebrow)}${h2(b.title)}${lede(b.text)}
+        ${b.items ? `<ol class="cs-gaps cs-reveal">${b.items.map((x, i) => `
+          <li style="--i:${i}"><span class="cs-step-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.title)}</h3><p>${rich(x.text)}</p></li>`).join('')}</ol>` : ''}
       </section>`,
 
     journey: (b) => `
@@ -208,7 +243,7 @@
     results: (b) => `
       <section class="cs-sec cs-results">
         ${eyebrow(b.eyebrow)}${b.title ? h2(b.title) : ''}
-        <div class="cs-nums">
+        <div class="cs-nums"${b.cols ? ` style="--cols:${b.cols}"` : ''}>
           ${b.items.map((x, i) => `
             <div class="cs-num cs-reveal" style="--d:${i}">
               <span class="cs-num-v" data-v="${esc(x.num)}">${esc(x.num)}</span>

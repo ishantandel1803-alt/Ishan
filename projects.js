@@ -41,7 +41,7 @@ const PROJECTS = [
     stores: [{ store: 'appstore', href: 'https://apps.apple.com/in/app/lookafter-ai/id6786725245' }, { store: 'googleplay', href: 'https://play.google.com/store/apps/details?id=com.lookafterai.health' }],
   },
   {
-    company: 'W’supMate', audience: 'B2C', descriptor: 'Social · 0→1',
+    company: 'W’supMate', audience: 'B2C', descriptor: 'Founder · Social · 0→1',
     title: 'From idea to live on iOS and Android',
     summary: 'I cracked a café deal: its 10% commission funds a discount for matched students, bringing it footfall and us downloads.',
     media: 'img/work/wsupmate-flow.mp4', poster: 'img/work/wsupmate-flow-poster.jpg', position: 'center', filters: ['B2C'], href: 'case.html?p=wsupmate',
