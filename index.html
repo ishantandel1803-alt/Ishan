@@ -8,10 +8,11 @@
   <meta name="description" content="Ishan is a product designer who turns messy problems into simple, measurable products." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Instrument+Serif:ital@1&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <script>/* opening animation: once per visit, not for reduced motion (see intro.js) */
+    try { if (!sessionStorage.getItem('introSeen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}
+  </script>
 </head>
 <body data-bg="hero">
   <a class="skip" href="#introduction">Skip to content</a>
@@ -49,30 +50,42 @@
   <main>
     <!-- ============ HERO ============ -->
     <section id="introduction" class="hero" data-bg="hero">
-      <p class="hero-kicker">Hey, I'm Ishan Tandel</p>
+      <div class="hero-top">
+        <p class="hero-kicker">Hey, I'm Ishan Tandel</p>
+        <ul class="hero-facts" aria-label="At a glance">
+          <li>3+ years in Product</li>
+          <li>Athlete</li>
+          <li>Research published @ IEEE conference</li>
+          <li><span class="hf-flag" role="img" aria-label="Based in the United Kingdom" title="Based in the United Kingdom">🇬🇧</span></li>
+        </ul>
+      </div>
       <div class="hero-head-wrap">
-        <h1 class="hero-title">Product &amp; UX designer building design systems and products people rely on.</h1>
+        <h1 class="hero-title">Product designer for fintech, building products people <em>trust</em> with their money.</h1>
         <p class="hero-sub">Fintech and healthtech, B2B and B2C, from 0→1 at <span class="sketch">early-stage startups.<svg class="sketch-line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5 C 40 5, 80 11, 125 7.5 S 215 4.5, 252 8 S 287 9.5, 297 6"/><path d="M18 12 C 70 9.5, 140 12.5, 205 10 S 270 9.8, 290 11"/></svg></span></p>
       </div>
       <div class="hero-backed">
         <span class="hb-label">Worked at startups backed by</span>
-        <span class="hb-logo hb-sequoia" role="img" aria-label="Sequoia">SEQUOIA<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 11V5M4.5 11V2M7 11V4M9.5 11V6M1 11h10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></span>
+        <span class="hb-logo hb-sequoia-img"><img src="img/logos/sequoia.png" alt="Sequoia" height="14"></span>
         <span class="hb-logo hb-yc" role="img" aria-label="Y Combinator"><b>Y</b>Combinator</span>
       </div>
+      <figure class="hero-quote">
+        <blockquote>“If you keep your eye on the <strong>profit</strong>, you’re going to <strong>skimp on the product</strong>. But if you focus on making <mark>really great products</mark>, then the <mark>profits will follow</mark>.”</blockquote>
+        <figcaption>Steve Jobs</figcaption>
+      </figure>
 
       <div class="hero-tabs" role="tablist" aria-label="About me at a glance">
         <div class="hero-tabs-track">
+          <button class="hero-tab" role="tab" type="button">
+            <span class="tab-avatar" aria-hidden="true">I</span>
+            <span class="tab-label">Product Designer</span>
+          </button>
           <button class="hero-tab" role="tab" type="button">
             <span class="tab-icon" aria-hidden="true">💻</span>
             <span class="tab-label">3+ yrs</span>
           </button>
           <button class="hero-tab" role="tab" type="button">
             <span class="tab-icon" aria-hidden="true">🗂️</span>
-            <span class="tab-label">B2C &amp; B2B Industries</span>
-          </button>
-          <button class="hero-tab" role="tab" type="button">
-            <span class="tab-avatar" aria-hidden="true">I</span>
-            <span class="tab-label">Product Designer</span>
+            <span class="tab-label">Industries</span>
           </button>
           <button class="hero-tab" role="tab" type="button">
             <span class="tab-icon" aria-hidden="true">📍</span>
@@ -80,7 +93,7 @@
           </button>
           <button class="hero-tab" role="tab" type="button">
             <span class="tab-icon" aria-hidden="true">📄</span>
-            <span class="tab-label">IEEE published</span>
+            <span class="tab-label">Published</span>
           </button>
         </div>
       </div>
@@ -96,41 +109,43 @@
         </div>
       </div>
 
-      <!-- Card content for each pill (in pill order). The script copies one onto the card's hidden face, then flips. -->
+      <!-- Card content for each pill (in pill order). Chips read top to bottom in time order, like a sentence. The script copies one onto the card's hidden face, then flips. -->
       <template id="card-content">
         <div class="card-content">
-            <div class="chips">
-              <span class="chip"><span class="chip-ic">🚀</span>Stealth startup<span class="chip-yr">’25–now</span></span>
-              <span class="chip"><span class="chip-ic">💸</span>Aspora<span class="chip-yr">’25</span></span>
-              <span class="chip"><span class="chip-ic">🪙</span>Zoth.io<span class="chip-yr">’23–24</span></span>
-              <span class="chip"><span class="chip-ic">🏢</span>PropFTX<span class="chip-yr">’22–23</span></span>
-            </div>
-            <p class="card-label">3+ Years</p>
+            <ol class="tl ls">
+              <li class="tl-row"><span class="tl-num">01</span><span class="tl-co">Shipped 2 apps</span><span class="tl-role">LookAfter AI, W’supMate</span></li>
+              <li class="tl-row"><span class="tl-num">02</span><span class="tl-co">Research-led</span><span class="tl-role">Field studies, testing</span></li>
+              <li class="tl-row"><span class="tl-num">03</span><span class="tl-co">Prototypes in code</span><span class="tl-role">With Claude Code</span></li>
+              <li class="tl-row"><span class="tl-num">04</span><span class="tl-co">Design systems</span><span class="tl-role">Built from scratch at Zoth</span></li>
+            </ol>
+            <p class="card-label">Product designer</p>
         </div>
         <div class="card-content">
-            <div class="chips">
-              <span class="chip"><span class="chip-ic">💳</span>Fintech</span>
-              <span class="chip"><span class="chip-ic">🩺</span>Healthtech</span>
-              <span class="chip"><span class="chip-ic">🚀</span>Early-stage</span>
-            </div>
+            <ol class="tl" aria-label="Experience, oldest to newest">
+              <li class="tl-row"><span class="tl-dot"></span><span class="tl-co">PropFTX</span><span class="tl-yr">’22–23</span><span class="tl-role">UX Designer</span></li>
+              <li class="tl-row"><span class="tl-dot"></span><span class="tl-co">Zoth.io</span><span class="tl-yr">’23–24</span><span class="tl-role">Product Designer</span></li>
+              <li class="tl-row"><span class="tl-dot"></span><span class="tl-co">Aspora</span><span class="tl-yr">’25</span><span class="tl-role">UX Researcher</span></li>
+              <li class="tl-row now"><span class="tl-dot"></span><span class="tl-co">Stealth startup</span><span class="tl-yr">’25–now</span><span class="tl-role">Product Designer</span></li>
+            </ol>
+            <p class="card-label">3+ years</p>
+        </div>
+        <div class="card-content">
+            <ol class="tl ls">
+              <li class="tl-row" data-industry="Fintech"><span class="tl-num">01</span><span class="tl-co">Fintech</span><span class="tl-role">Zoth, Aspora</span></li>
+              <li class="tl-row" data-industry="Healthtech"><span class="tl-num">02</span><span class="tl-co">Healthtech</span><span class="tl-role">LookAfter AI</span></li>
+              <li class="tl-row" data-industry="Consumer"><span class="tl-num">03</span><span class="tl-co">Consumer</span><span class="tl-role">2 apps live</span></li>
+              <li class="tl-row"><span class="tl-num">04</span><span class="tl-co">Early-stage</span><span class="tl-role">4 startups</span></li>
+            </ol>
             <p class="card-label">Industries</p>
         </div>
-        <div class="card-content">
-            <div class="chips">
-              <span class="chip"><span class="chip-ic">✏️</span>Product Design</span>
-              <span class="chip"><span class="chip-ic">🌱</span>0→1 Products</span>
-              <span class="chip"><span class="chip-ic">🧩</span>Design Systems</span>
-            </div>
-            <p class="card-label">Product Designer</p>
-        </div>
-        <!-- Photo step: the photo card replaces the dark card -->
+        <!-- Photo step (Based in London): the photo card replaces the dark card -->
         <div class="card-content" data-photo></div>
         <div class="card-content">
-            <div class="chips">
-              <span class="chip"><span class="chip-ic">📄</span>Peer-reviewed · IEEE Xplore</span>
-              <span class="chip"><span class="chip-ic">👁️</span>Eye-blink Morse for ALS</span>
-              <span class="chip"><span class="chip-ic">🎓</span>MIT-WPU</span>
-            </div>
+            <ol class="tl" aria-label="Research, in order">
+              <li class="tl-row"><span class="tl-dot"></span><span class="tl-co">MIT-WPU</span><span class="tl-yr">’20–24</span><span class="tl-role">B.Tech, Computer Science</span></li>
+              <li class="tl-row"><span class="tl-dot"></span><span class="tl-co">BlinkSpeak</span><span class="tl-role">Eye-blink typing for ALS</span></li>
+              <li class="tl-row now"><span class="tl-dot"></span><span class="tl-co">IEEE Xplore</span><span class="tl-yr">’24</span><span class="tl-role">Peer-reviewed, I2CT 2024</span></li>
+            </ol>
             <p class="card-label">Published</p>
         </div>
       </template>
@@ -216,6 +231,7 @@
   <script src="projects.js"></script>
   <script src="focus.js"></script>
   <script src="script.js"></script>
+  <script src="intro.js"></script>
   <script src="folder.js"></script>
   <script src="about.js"></script>
   <script src="contact.js"></script>

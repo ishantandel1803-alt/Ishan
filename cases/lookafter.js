@@ -19,15 +19,12 @@ const CASE = {
   accent: '#a95f42',
   // LookAfter AI brand: forest green, cream, terracotta; Bricolage Grotesque + Manrope
   theme: {
-    fonts: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Manrope:wght@400;500;600;700&display=swap',
     vars: {
       '--bg': '#f3ead9',
       '--ink': '#1c2520',
       '--cs-dark': '#2e4a3e',
       '--cream': '#f1ecdf',
       '--cs-accent-dark': '#e8a882',
-      '--display': '"Bricolage Grotesque", "Helvetica Neue", sans-serif',
-      '--ui': '"Manrope", system-ui, sans-serif',
       '--cs-icon-bg': '#fbf7ef',
       '--cs-icon-pad': '12px',
       '--cs-icon-fit': 'contain',

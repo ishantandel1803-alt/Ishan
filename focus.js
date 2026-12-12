@@ -12,20 +12,20 @@
 ------------------------------------------------------------------ */
 const FOCUS = {
   fintech: {
-    title: 'Product designer for fintech, building products people trust with their money.',
-    sub: 'Payments at Aspora, investing at Zoth and property at PropFTX, from 0→1 at [early-stage startups.]',
+    title: 'Product designer for fintech, building products people *trust* with their money.',
+    sub: 'I designed investing products at Zoth and PropFTX, and ran user research at Aspora, all at [early-stage startups.]',
     order: ['Aspora', 'Zoth.io', 'LookafterAI', 'W’supMate'],
     industry: 'Fintech',
   },
   health: {
-    title: 'Product designer for health tech, building AI care that families can trust.',
-    sub: 'I took LookAfter AI from zero to the App Store, with the trust and consent design I learned at [fintech startups.]',
+    title: 'Product designer for health tech, building AI care that families can *trust*.',
+    sub: 'I took LookAfter AI from zero to the App Store, with trust and consent design from [fintech startups.]',
     order: ['LookafterAI', 'DEcent', 'Aspora', 'Zoth.io'],
     industry: 'Healthtech',
   },
   consumer: {
-    title: 'Product designer for consumer apps, from first idea to live in the store.',
-    sub: 'I’ve shipped W’supMate and LookAfter AI on iOS and Android, and lifted referrals at [Aspora from 51% to 84%.]',
+    title: 'Product designer for consumer apps, turning a *first tap* into a habit.',
+    sub: 'I’ve shipped W’supMate and LookAfter AI on iOS and Android, shaped by [on-site user research.]',
     order: ['W’supMate', 'LookafterAI', 'Aspora', 'Zoth.io'],
     industry: 'Consumer',
   },
@@ -52,7 +52,7 @@ const DEFAULT_FOCUS = 'fintech';
 
   // Hero headline + subline (keeps the existing hand-drawn underline)
   const title = document.querySelector('.hero-title');
-  if (title) title.textContent = f.title;
+  if (title) title.innerHTML = f.title.replace(/\*(.+?)\*/g, '<em>$1</em>');   // *word* = italic accent
   const sub = document.querySelector('.hero-sub');
   const sketch = sub && sub.querySelector('.sketch');
   const m = f.sub.match(/^(.*)\[(.+)\](.*)$/);
@@ -67,16 +67,8 @@ const DEFAULT_FOCUS = 'fintech';
 
   // Put the focus industry first on the hero's "Industries" card
   const tpl = document.getElementById('card-content');
-  const chips = tpl && [...tpl.content.querySelectorAll('.chips')].find((c) => /Healthtech/.test(c.textContent));
-  if (chips) {
-    let chip = [...chips.children].find((c) => c.textContent.trim().endsWith(f.industry));
-    if (!chip && f.industry === 'Consumer') {
-      chip = document.createElement('span');
-      chip.className = 'chip';
-      chip.innerHTML = '<span class="chip-ic">📱</span>Consumer';
-    }
-    if (chip) chips.prepend(chip);
-  }
+  const chip = tpl && tpl.content.querySelector(`[data-industry="${f.industry}"]`);
+  if (chip) chip.parentElement.prepend(chip);
 
   document.title = `Ishan Tandel — Product Designer, ${{ fintech: 'Fintech', health: 'Health tech', consumer: 'Consumer apps' }[key]}`;
 })();

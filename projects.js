@@ -20,8 +20,8 @@ const PROJECTS = [
   {
     company: 'Aspora', audience: 'B2C', descriptor: 'Fintech · Growth',
     title: 'Lifting referral conversion from 51% to 84%',
-    summary: 'I rebuilt the referral flow around the exact drop-off points I found in on-site user research.',
-    media: '', filters: ['B2C'], href: 'case.html',
+    summary: 'I ran on-site user research to find where people dropped off; the team reworked the referral flow around my findings.',
+    media: 'img/work/aspora-flow.mp4', poster: 'img/work/aspora-flow-poster.jpg', position: 'center', filters: ['B2C'], href: 'case.html?p=aspora',
     stores: [
       { store: 'appstore',   href: 'https://apps.apple.com/app/id6444683240' },
       { store: 'googleplay', href: 'https://play.google.com/store/apps/details?id=tech.vance.app' },
@@ -51,7 +51,7 @@ const PROJECTS = [
     company: 'DEcent', audience: 'Side project', descriptor: 'Healthtech · Web3',
     title: 'Finalist out of 900+ teams with patient-owned records',
     summary: 'A Bright Ideas finalist out of 900+ teams; pitched to investors as a secure, consent-based health record app.',
-    media: 'img/work/decent-flow.mp4', poster: 'img/work/decent-flow-poster.jpg', position: 'center', filters: ['Side projects'], href: '', status: 'wip',
+    media: 'img/work/decent-flow.mp4', poster: 'img/work/decent-flow-poster.jpg', position: 'center', filters: ['Side projects'], hideInAll: true, href: '', status: 'wip',
   },
   {
     company: 'BlinkSpeak', audience: 'Research', descriptor: 'Accessibility',

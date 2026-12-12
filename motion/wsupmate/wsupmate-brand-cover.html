@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>W'supMate brand cover</title>
+<!-- Square kinetic-type brand film (1080x1080), in the style of Aspora's launch film.
+     Render: FILM=wsupmate-brand-cover.html node render-film.js <puppeteer-core> frames frames/brand 30 -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Tan Memories"; src: url("fonts/TanMemories.ttf") format("truetype"); }
+  html, body { margin: 0; background: #F6F6F1; }
+  #stage { position: relative; width: 1080px; height: 1080px; overflow: hidden; font-family: Geist, sans-serif; }
+  .scene { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+  .big { font-weight: 900; letter-spacing: -.05em; line-height: .9; text-transform: uppercase; }
+  .w { display: inline-block; will-change: transform; }
+  .mask { overflow: hidden; display: block; padding: 0 20px; }
+  #phone { width: 372px; height: 805px; padding: 12px; border-radius: 62px; background: #fff;
+           box-shadow: 0 0 0 1px rgba(40,71,50,.06), 0 40px 80px -30px rgba(40,71,50,.45); }
+  #screen { width: 372px; height: 805px; border-radius: 50px; overflow: hidden; background: #F6F6F1; }
+  #screen img { width: 100%; height: 100%; display: block; }
+</style></head>
+<body>
+<div id="stage">
+  <!-- 1 · Feel like ___? -->
+  <div class="scene" id="s1" style="background:#F6F6F1;color:#284732">
+    <span class="mask"><span class="w big" style="font-size:150px">Feel like</span></span>
+    <span class="mask"><span class="w big" id="s1w" style="font-size:150px;color:#FF8A2B"></span></span>
+  </div>
+  <!-- 2 · Say it. -->
+  <div class="scene" id="s2" style="background:#284732;color:#FBF8E6">
+    <span class="mask"><span class="w big" style="font-size:260px">Say it.</span></span>
+  </div>
+  <!-- 3 · One person. Same intent. -->
+  <div class="scene" id="s3" style="background:#FFD66B;color:#284732">
+    <span class="mask"><span class="w big" id="s3a" style="font-size:150px">One person.</span></span>
+    <span class="mask"><span class="w big" id="s3b" style="font-size:150px">Same intent.</span></span>
+  </div>
+  <!-- 4 · Go. -->
+  <div class="scene" id="s4" style="background:#FF8A2B;color:#FBF8E6">
+    <span class="mask"><span class="w big" id="s4w" style="font-size:420px">Go.</span></span>
+  </div>
+  <!-- 5 · I know a guy… -->
+  <div class="scene" id="s5" style="background:#CDEBD2;color:#284732">
+    <span class="mask"><span class="w big" id="s5a" style="font-size:112px">I know a guy</span></span>
+    <span class="mask"><span class="w big" id="s5b" style="font-size:112px">who knows a guy</span></span>
+    <span class="mask"><span class="w big" id="s5c" style="font-size:112px;color:#FF8A2B">who knows a guy</span></span>
+  </div>
+  <!-- 6 · The real app -->
+  <div class="scene" id="s6" style="background:#284732">
+    <div id="phone"><div id="screen"><img id="scr" alt=""></div></div>
+  </div>
+  <!-- 7 · 200+ -->
+  <div class="scene" id="s7" style="background:#284732;color:#FBF8E6">
+    <span class="mask"><span class="w big" id="s7n" style="font-size:330px;color:#FFD66B">0</span></span>
+    <span class="mask"><span class="w big" id="s7a" style="font-size:110px">downloads</span></span>
+    <span class="mask"><span class="w" id="s7b" style="font:700 40px Geist;letter-spacing:.02em;margin-top:30px;opacity:.8;text-transform:uppercase">8 weeks · no paid media</span></span>
+  </div>
+  <!-- 8 · End card -->
+  <div class="scene" id="s8" style="background:#F6F6F1;color:#284732">
+    <img id="s8i" src="img/icon.png" alt="" style="width:150px;height:150px;border-radius:36px;box-shadow:0 20px 40px -18px rgba(40,71,50,.5)">
+    <span class="mask"><span class="w" id="s8t" style="font:400 140px/1.25 'Tan Memories';letter-spacing:-.02em">W’supMate</span></span>
+    <span class="mask"><span class="w" id="s8s" style="font:700 34px Geist;letter-spacing:.04em;text-transform:uppercase;opacity:.8">Say it <em style="font-style:normal;color:#FF8A2B">·</em> Match <em style="font-style:normal;color:#FF8A2B">·</em> Go</span></span>
+  </div>
+</div>
+<script>
+// scene id, start (s), duration (s)
+const SC = [['s1',0,2.8],['s2',2.8,1.2],['s3',4.0,1.8],['s4',5.8,1.1],['s5',6.9,2.6],['s6',9.5,2.4],['s7',11.9,2.2],['s8',14.1,2.4]];
+window.DURATION = 16.5;
+const WORDS = ['coffee?', 'a run?', 'a gig?', 'chess?', 'anything?'];
+const HOME = 144;                           // frames/home/fNNNN.jpg recorded at 30fps
+const $ = (id) => document.getElementById(id);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const eo = (x) => 1 - Math.pow(1 - cl(x), 4);                  // ease-out quart
+const up = (el, p, dist = 1.1) => { el.style.transform = `translateY(${(1 - eo(p)) * dist * 100}%)`; };
+const pop = (el, p) => { const e = eo(p); el.style.transform = `scale(${0.6 + 0.4 * e + Math.sin(cl(p) * Math.PI) * 0.06})`; el.style.opacity = cl(p * 3); };
+const img = $('scr');
+
+window.render = (t) => {
+  let active = null;
+  for (const [id, st, d] of SC) {
+    const el = $(id), on = t >= st && t < st + d;
+    el.style.display = on ? 'flex' : 'none';
+    if (on) {
+      active = [id, t - st, d];
+      // circle reveal of each new scene (not the first)
+      const r = st === 0 ? 1 : eo((t - st) / 0.38);
+      el.style.clipPath = `circle(${r * 80}% at 50% 50%)`;
+      el.style.zIndex = 1;
+    }
+  }
+  if (!active) return;
+  const [id, lt] = active;
+  if (id === 's1') {
+    up(document.querySelector('#s1 .mask .w'), lt / 0.45);
+    const i = Math.min(WORDS.length - 1, Math.floor(Math.max(0, lt - 0.35) / 0.48));
+    const w = $('s1w'); w.textContent = WORDS[i];
+    up(w, (lt - 0.35 - i * 0.48) / 0.28);
+  }
+  if (id === 's2') pop(document.querySelector('#s2 .w'), lt / 0.5);
+  if (id === 's3') { up($('s3a'), (lt - 0.1) / 0.4); up($('s3b'), (lt - 0.6) / 0.4); }
+  if (id === 's4') pop($('s4w'), lt / 0.45);
+  if (id === 's5') { up($('s5a'), (lt - 0.1) / 0.4); up($('s5b'), (lt - 0.8) / 0.4); up($('s5c'), (lt - 1.5) / 0.4); }
+  if (id === 's6') {
+    const ph = $('phone'), e = eo(lt / 0.6);
+    ph.style.transform = `translateY(${(1 - e) * 500}px) rotate(${(1 - e) * 8}deg)`;
+    const f = Math.min(HOME - 1, Math.floor(lt * 30 * 1.6));    // play the real home screen recording a little faster
+    img.src = `frames/home/f${String(f).padStart(4, '0')}.jpg`;
+    return img.decode().catch(() => {});
+  }
+  if (id === 's7') {
+    $('s7n').textContent = Math.round(200 * eo(lt / 1.0)) + (lt > 1.0 ? '+' : '');
+    up($('s7n'), lt / 0.35); up($('s7a'), (lt - 0.25) / 0.4); up($('s7b'), (lt - 0.6) / 0.4);
+  }
+  if (id === 's8') { pop($('s8i'), lt / 0.5); up($('s8t'), (lt - 0.25) / 0.45); up($('s8s'), (lt - 0.6) / 0.45); }
+};
+window.ready = document.fonts.ready.then(() => new Promise((r) => { const i = new Image(); i.onload = r; i.onerror = r; i.src = 'img/icon.png'; }));
+window.render(0);
+</script>
+</body></html>

@@ -148,14 +148,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function prepareDrop(face) {
   if (reduced) return;
   clearTimeout(face._wait);
-  face.querySelectorAll('.chip').forEach((el) => el.classList.remove('in'));
+  face.querySelectorAll('.chip, .tl-row').forEach((el) => el.classList.remove('in'));
 }
 
 function dropChips(face, delay = 0) {
   if (reduced) return;
-  const chips = [...face.querySelectorAll('.chip')];
+  const chips = [...face.querySelectorAll('.chip, .tl-row')];
   face._wait = setTimeout(() => {
-    chips.forEach((el, k) => { el.style.transitionDelay = k * 70 + 'ms'; el.classList.add('in'); });
+    chips.forEach((el, k) => { el.style.transitionDelay = k * 180 + 'ms'; el.classList.add('in'); });   // slow stagger: chips read in order, top to bottom
   }, delay);
 }
 
