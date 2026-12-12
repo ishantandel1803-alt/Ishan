@@ -1170,3 +1170,10 @@ html.intro.intro-rest .hero ~ * { opacity: 1; transition-delay: .7s; }
 .hero-quote strong { font-weight: 400; color: var(--ink); -webkit-text-stroke: .02em currentColor; }
 .hero-quote mark { color: var(--ink); -webkit-text-stroke: .02em currentColor; padding: 0 .12em; border-radius: 3px;
   background: linear-gradient(transparent 58%, color-mix(in srgb, #49a862 26%, transparent) 58%); }
+/* Small round photo in front of "Hey, I'm Ishan Tandel" (swap img/about/avatar.jpg to change it) */
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; }
+.hero-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent); }
+.hero-top { align-items: center; }
+/* Subline hidden for now (text stays in focus.js) */
+.hero-sub { display: none; }

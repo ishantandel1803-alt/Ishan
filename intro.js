@@ -33,20 +33,33 @@
     window.scrollTo(0, 0);
     // Centre the kicker + headline group in the viewport
     const a = kicker.getBoundingClientRect(), b = title.getBoundingClientRect();
-    const dy = innerHeight / 2 - (a.top + b.bottom) / 2;
+    // Big photo above the name in the opener; it shrinks into the small avatar as everything glides up
+    const av = kicker.querySelector('.hero-avatar');
+    const r = av && av.getBoundingClientRect();   // measure before anything moves
+    const BIG = Math.min(132, innerHeight * 0.16), GAP = 22;
+    const top = av ? a.top - BIG - GAP : a.top;
+    const dy = innerHeight / 2 - (top + b.bottom) / 2;
     const dx = innerWidth / 2 - (a.left + a.right) / 2;   // the facts sit beside the kicker, so centre the kicker on its own
     kicker.style.transform = `translate(${dx}px, ${dy}px)`;
     title.style.transform = `translateY(${dy}px)`;
+    if (av) {
+      const tx = innerWidth / 2 - (r.left + r.width / 2 + dx);
+      const ty = (a.top - GAP - BIG / 2) - (r.top + r.height / 2);
+      av.style.transform = `translate(${tx}px, ${ty}px) scale(${BIG / r.width})`;
+      av.style.opacity = 0;
+    }
     kicker.style.opacity = 0;
 
     requestAnimationFrame(() => {
       root.classList.add('intro-go');
       kicker.style.transition = `opacity ${T.wordDur}ms ease, color 1400ms ease`; kicker.style.opacity = 1;
+      if (av) { av.style.transition = `opacity ${T.wordDur}ms ease`; av.style.opacity = 1; }
       parts.forEach((p, i) => { p.style.transitionDelay = 150 + i * T.word + 'ms'; });
       const wordsDone = 150 + parts.length * T.word + T.wordDur;
 
       setTimeout(() => {
         root.classList.add('intro-light');   // green opener fades to the regular cream as the headline glides up
+        if (av) { av.style.transition = `transform ${T.glide}ms cubic-bezier(.65,0,.25,1)`; av.style.transform = 'none'; }
         [kicker, title].forEach((el) => {
           el.style.transition = `transform ${T.glide}ms cubic-bezier(.65,0,.25,1), opacity ${T.wordDur}ms ease, color 1400ms ease, -webkit-text-stroke-color 1400ms ease`;
           el.style.transform = 'none';
@@ -55,6 +68,7 @@
         setTimeout(() => {
           root.classList.remove('intro', 'intro-go', 'intro-rest', 'intro-light');
           [kicker, title].forEach((el) => { el.style.transition = el.style.transform = ''; });
+          if (av) av.style.transition = av.style.transform = av.style.opacity = '';
           parts.forEach((p) => { p.style.transitionDelay = ''; });
           try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
         }, T.glide + T.rest + 200);
