@@ -1177,3 +1177,9 @@ html.intro.intro-rest .hero ~ * { opacity: 1; transition-delay: .7s; }
 .hero-top { align-items: center; }
 /* Subline hidden for now (text stays in focus.js) */
 .hero-sub { display: none; }
+/* Folders sit closer to their title (was a full-screen centred stage) */
+.visual-title { padding-top: 64px; }
+@media (min-width: 721px) { .pf-stage { height: 78svh; min-height: 560px; align-items: start; padding-top: clamp(40px, 7vh, 72px); box-sizing: border-box; } }
+
+/* Tab bar: roomier tabs so "About me" isn't tight (green glass look unchanged) */
+@media (min-width: 441px) { .tab, .tab-glow { width: 88px; } }
