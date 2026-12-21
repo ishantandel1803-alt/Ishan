@@ -24,7 +24,7 @@
     (() => {
       const name = (new URLSearchParams(location.search).get('p') || 'project-one').replace(/[^a-z0-9-]/gi, '');
       const load = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; document.body.appendChild(s); };
-      load(`cases/${name}.js`, () => load('case.js'));
+      load(`cases/${name}.js`, () => load('case.js', () => load('doodle-hand.js?v=2')));
     })();
   </script>
 </body>

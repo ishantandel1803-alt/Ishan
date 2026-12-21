@@ -1183,3 +1183,21 @@ html.intro.intro-rest .hero ~ * { opacity: 1; transition-delay: .7s; }
 
 /* Tab bar: roomier tabs so "About me" isn't tight (green glass look unchanged) */
 @media (min-width: 441px) { .tab, .tab-glow { width: 88px; } }
+
+/* Doodle hand that pokes at CTAs on hover (doodle-hand.js) */
+.doodle-hand { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  opacity: 0; transform: translateX(-8px) rotate(-6deg); transition: opacity .18s ease, transform .25s cubic-bezier(.3,1.6,.5,1); }
+.doodle-hand svg { display: block; filter: drop-shadow(0 2px 3px rgba(30,30,32,.12)); }
+.doodle-hand.flip svg { transform: scaleX(-1); }
+.doodle-hand.flip { transform: translateX(8px) rotate(6deg); }
+.doodle-hand.on { opacity: 1; transform: none; }
+.doodle-hand.on svg { animation: doodle-poke .9s ease-in-out .2s infinite; }
+.doodle-hand.flip.on svg { animation-name: doodle-poke-flip; }
+@keyframes doodle-poke { 50% { transform: translateX(4px) rotate(-3deg); } }
+@keyframes doodle-poke-flip { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) translateX(4px) rotate(-3deg); } }
+.doodle-hand.down svg { transform: rotate(90deg); }
+.doodle-hand.down { transform: translateY(-8px); }
+.doodle-hand.down.on { transform: none; }
+.doodle-hand.down.on svg { animation-name: doodle-poke-down; }
+@keyframes doodle-poke-down { 0%, 100% { transform: rotate(90deg); } 50% { transform: rotate(90deg) translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .doodle-hand, .doodle-hand.on svg { animation: none; transition: opacity .18s ease; } }

@@ -18,7 +18,7 @@ const FOCUS = {
     industry: 'Fintech',
   },
   health: {
-    title: 'Product designer for health tech, building AI care that families can *trust*.',
+    title: 'Product designer for health tech, building care people *trust* with their health.',
     sub: 'I took LookAfter AI from zero to the App Store, with trust and consent design from [fintech startups.]',
     order: ['LookafterAI', 'DEcent', 'Aspora', 'Zoth.io'],
     industry: 'Healthtech',

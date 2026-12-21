@@ -4,7 +4,7 @@
    the W'supMate pitch deck, the W'sup design canvas, and Ishan's 0→1 case study PDF (1 Dec 2026,
    sources/W'supMate · 0→1 Product Design & GTM Case Study.pdf). Rewritten 2 Dec to be scannable:
    the headings alone tell the story. Previous long version: content/projects/wsupmate/wsupmate-case-v1-backup.js.
-   Numbers from the 1 Dec PDF: 200+ downloads, ~100 café visits in a day, 164 hackathon registrations.
+   Numbers: 200+ downloads (confirmed by Ishan 18 Dec). Café day count and hackathon removed 18 Dec at Ishan's request.
    The ~₹5,000 figure is left out until it's clear whose revenue it was.
    Rules: no names of ambassadors or partners' staff, never framed as dating, no fake numbers.
 ---------------------------------------------------------------- */
@@ -34,8 +34,8 @@ const CASE = {
 
     { type: 'hero',
       icon: 'img/wsupmate/icon.png',
-      title: 'Designing a *consumer app* from concept to go-to-market and a first paying partner',
-      intro: "W'supMate is an intent app: post what you feel like doing, get matched with one person who has the same intent, and go. I’m the founder and product designer, from first sketch to launch, brand and the first café partnership, reaching 200+ downloads in eight weeks.",
+      title: 'Designing a *consumer app* from concept to go-to-market',
+      intro: "W'supMate is an intent app: post what you feel like doing, get matched with one person who has the same intent, and go. I’m the founder and product designer, from first sketch to launch, brand and a café partnership, reaching 200+ downloads in eight weeks.",
       meta: [
         { label: 'Role',     value: 'Founder & Product Designer' },
         { label: 'Timeline', value: 'Oct – Dec 2026 (~8 weeks)' },
@@ -141,20 +141,11 @@ const CASE = {
 
     { type: 'gallery', cols: 3,
       eyebrow: 'Launch day',
-      title: '*~100 students* came to the café through the app in one day',
+      title: 'Launch day at the *partner café*',
       images: [
         { src: 'img/wsupmate/cafe-1.jpg', label: 'Matched students with their coffee' },
         { src: 'img/wsupmate/cafe-2.jpg', label: 'Redeeming a match at the counter' },
         { src: 'img/wsupmate/cafe-3.jpg', label: 'The evening rush' },
-      ] },
-
-    { type: 'cards', cols: 2,
-      eyebrow: 'Events as acquisition',
-      title: 'A *164-person hackathon* with teams formed by intent',
-      text: 'Future Founders Lab, a one-day AI hackathon at Kingston University, London, sponsored by Canva, Lovable and Manus AI, was listed on W’supMate.',
-      items: [
-        { title: '164 registrations', text: 'For a hackathon promoted on W’supMate.' },
-        { title: 'Teams by intent', text: 'Teams formed by posting what they wanted to build, the same way a coffee plan works. It became our template for onboarding whole communities.' },
       ] },
 
     { type: 'list',
