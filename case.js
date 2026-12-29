@@ -11,6 +11,7 @@
   // Optional brand theme: { fonts: '<Google Fonts css url>', vars: { '--bg': '#…', … } }
   if (CASE.theme) {
     Object.entries(CASE.theme.vars || {}).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+    if (CASE.theme.class) document.documentElement.classList.add(CASE.theme.class);
     if (CASE.theme.fonts) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${CASE.theme.fonts}">`);
   }
 
@@ -69,8 +70,20 @@
     <ul class="cs-bullets">${g.items.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>`;
 
   // A wide image that opens full size in a new tab
-  const figure = (im) => `
-    <figure class="cs-fig cs-reveal ${im.bg ? 'cs-fig--bg' : ''}" style="${im.max ? `max-width:${im.max}px;` : ''}${im.bg ? `--fig-bg:${esc(im.bg)}` : ''}">
+  // href: the whole figure links out (e.g. a live website), with a "Visit" pill on hover
+  const figure = (im) => im.href ? `
+    <figure class="cs-fig cs-reveal ${im.browser ? 'cs-fig--browser' : ''} cs-fig--link" style="${im.max ? `max-width:${im.max}px;` : ''}">
+      <a href="${esc(im.href)}" target="_blank" rel="noopener" aria-label="${esc(im.label)}, opens in a new tab">
+        ${im.browser ? `<div class="cs-browser-bar"><i></i><i></i><i></i><span>${esc(im.browser)}</span></div>` : ''}
+        ${/\.(mp4|webm)$/i.test(im.src)
+          ? `<video src="${esc(im.src)}" ${im.poster ? `poster="${esc(im.poster)}"` : ''} autoplay muted loop playsinline preload="metadata"></video>`
+          : `<img src="${esc(im.src)}" alt="" loading="lazy" decoding="async">`}
+        <span class="cs-fig-visit">${esc(im.cta || 'Visit site')} ↗</span>
+      </a>
+      ${im.caption ? `<figcaption>${rich(im.caption)}</figcaption>` : ''}
+    </figure>` : `
+    <figure class="cs-fig cs-reveal ${im.bg ? 'cs-fig--bg' : ''} ${im.browser ? 'cs-fig--browser' : ''}" style="${im.max ? `max-width:${im.max}px;` : ''}${im.bg ? `--fig-bg:${esc(im.bg)}` : ''}">
+      ${im.browser ? `<div class="cs-browser-bar"><i></i><i></i><i></i><span>${esc(im.browser)}</span></div>` : ''}
       ${im.src && /\.(mp4|webm)$/i.test(im.src)
         ? `<video src="${esc(im.src)}" ${im.poster ? `poster="${esc(im.poster)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${esc(im.label)}"></video>`
         : im.src
@@ -95,6 +108,7 @@
         <div class="cs-icon cs-reveal">${b.icon ? `<img src="${esc(b.icon)}" alt="">` : '<span></span>'}</div>
         <h1 class="cs-title cs-reveal">${rich(b.title, 'em')}</h1>
         <p class="cs-intro cs-reveal">${rich(b.intro)}</p>
+        ${b.did ? `<div class="cs-did cs-reveal"><p class="cs-tag">${esc(b.did.label || 'What I did')}</p><ol>${b.did.items.map((x, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><div>${rich(x)}</div></li>`).join('')}</ol>${b.did.note ? `<p class="cs-note">${rich(b.did.note)}</p>` : ''}</div>` : ''}
         ${b.meta ? `<dl class="cs-meta cs-reveal">${b.meta.map((m) => `<div><dt>${esc(m.label)}</dt><dd>${m.href ? `<a href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.value)} ↗</a>` : esc(m.value)}</dd></div>`).join('')}</dl>` : ''}
         ${stores(b.stores)}
         ${b.cta ? `<a class="btn cs-hero-cta cs-reveal" href="${esc(b.cta.href)}"${/^https?:/.test(b.cta.href) ? ' target="_blank" rel="noopener"' : ''}>
@@ -315,11 +329,28 @@
       <section class="cs-sec">
         ${eyebrow(b.eyebrow)}${h2(b.title)}${lede(b.text)}
         <div class="cs-gallery" style="--cols:${b.cols || 3}">
-          ${b.images.map((im, i) => `
+          ${b.images.map((im, i) => im.src ? `
             <a class="cs-shot cs-reveal" style="--d:${i % 3}" href="${esc(im.src)}" target="_blank" rel="noopener">
               <img src="${esc(im.src)}" alt="${esc(im.label)}" loading="lazy" decoding="async">
               <span>${esc(im.label)}</span>
-            </a>`).join('')}
+            </a>` : `
+            <div class="cs-shot cs-reveal" style="--d:${i % 3}">
+              <span class="cs-ph" style="display:grid;place-items:center;aspect-ratio:4/3">${esc(im.label)}</span>
+              <span>${esc(im.label)}</span>
+            </div>`).join('')}
+        </div>
+      </section>`,
+
+    // Swipeable strip of 4:5 story slides: images [{ src, label }]
+    story: (b) => `
+      <section class="cs-sec">
+        ${eyebrow(b.eyebrow)}${h2(b.title)}${lede(b.text)}
+        <div class="cs-story cs-reveal" tabindex="0" aria-label="${esc(b.title || 'Story')}">
+          ${b.images.map((im, i) => `
+            <figure class="cs-story-card">
+              <a href="${esc(im.src)}" target="_blank" rel="noopener"><img src="${esc(im.src)}" alt="${esc(im.label)}" loading="lazy" decoding="async"></a>
+              <figcaption><span>${String(i + 1).padStart(2, '0')}</span>${esc(im.label)}</figcaption>
+            </figure>`).join('')}
         </div>
       </section>`,
 
@@ -396,6 +427,16 @@
     io.unobserve(e.target);
   }), { rootMargin: '0px 0px -12% 0px' });
   root.querySelectorAll('.cs-reveal').forEach((el) => (reduced ? el.classList.add('in') : io.observe(el)));
+
+  // Only decode videos that are on screen: play when visible, pause when not (keeps long pages smooth)
+  const vids = root.querySelectorAll('video');
+  vids.forEach((v) => { v.removeAttribute('autoplay'); v.preload = 'none'; });
+  const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; if (!reduced) v.play().catch(() => {}); }
+    else v.pause();
+  }), { rootMargin: '200px 0px' });
+  vids.forEach((v) => vio.observe(v));
 
   /* ---- tabs (research + iterations) ---- */
   root.querySelectorAll('.cs-tabs-sec').forEach((sec) => {

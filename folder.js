@@ -10,7 +10,7 @@
      at     [x, y] centre on desktop, as fractions of the section (0–1)
    Add another { label, color, pictures } block to FOLDERS for another folder.
 --------------------------------------------- */
-const FOLDERS = [
+const FOLDERS = window.FOLDERS_OVERRIDE || [
   {
     // Craft outside the case studies
     label: 'Things I make',

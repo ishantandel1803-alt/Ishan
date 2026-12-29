@@ -374,3 +374,100 @@ html.cs-loading { overflow: hidden; }
 .cs-title, .cs-h2 { font-weight: 400; letter-spacing: -0.015em; -webkit-text-stroke: .012em currentColor; }
 .cs-title { line-height: 1.05; }
 .cs-h2 em, .cs-h2 strong { font-style: italic; }
+
+/* Story strip: swipeable 4:5 slides */
+.cs-story { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.cs-story-card { flex: 0 0 clamp(220px, 28vw, 320px); margin: 0; scroll-snap-align: start; }
+.cs-story-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px rgba(28,51,36,.08); }
+.cs-story-card figcaption { margin-top: 10px; font: 500 13px/1.4 var(--ui); color: var(--ink); opacity: .8; }
+.cs-story-card figcaption span { margin-right: 8px; opacity: .5; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .cs-story-card { flex-basis: 78vw; } }
+
+/* ---------- W'supMate brand theme (wsupmate-brand-visual-guide.md, v1 25 Dec 2026) ----------
+   Cream paper, forest ink, Instrument Serif headlines with one italic word, Inter for the rest,
+   Reenie Beanie for short handwritten notes, polaroids for real photos, soft low shadows. */
+.theme-wsup .cs-title, .theme-wsup .cs-h2 { font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; }
+.theme-wsup .cs-title em, .theme-wsup .cs-h2 strong, .theme-wsup .cs-h2 em { font-weight: 400; font-style: italic; color: #6CBD80; }
+.theme-wsup .cs-dark .cs-h2 strong { color: #BFE3C0; }
+.theme-wsup .cs-eyebrow, .theme-wsup .cs-tag, .theme-wsup .cs-meta dt { font: 600 13px/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: #557A5E; }
+.theme-wsup .cs-dark .cs-eyebrow, .theme-wsup .cs-dark .cs-tag { color: #A9BDAD; }
+.theme-wsup .cs-lede, .theme-wsup .cs-intro, .theme-wsup .cs-note { color: #3B5E45; }
+.theme-wsup .cs-dark .cs-lede, .theme-wsup .cs-dark .cs-note { color: color-mix(in srgb, #FFFEDF 78%, transparent); }
+.theme-wsup .cs-statement strong { color: #284732; }
+.theme-wsup .cs-dark.cs-statement strong { color: #BFE3C0; }
+
+/* Cards: moss on cream, soft corners, low shadow */
+.theme-wsup .cs-card, .theme-wsup .cs-voice, .theme-wsup .cs-insight { border-radius: 24px; background: #F2F3D5; box-shadow: 0 12px 24px -14px rgba(28,51,36,.45); }
+.theme-wsup .cs-dark .cs-card { background: color-mix(in srgb, #FFFEDF 7%, transparent); box-shadow: inset 0 0 0 1px rgba(255,254,223,.1); }
+.theme-wsup .cs-phone { box-shadow: 0 12px 24px -14px rgba(28,51,36,.45); }
+
+/* Placeholders read as "photo to come", in brand colours */
+.theme-wsup .cs-ph { background: #F2F3D5; color: #557A5E; font: 400 22px/1.2 'Reenie Beanie', cursive; text-transform: lowercase; padding: 16px; text-align: center; }
+
+/* Real photos as tilted white polaroids with a handwritten caption */
+.theme-wsup .cs-gallery { gap: 32px; padding: 12px 8px 24px; }
+.theme-wsup .cs-shot { background: #fff; padding: 10px 10px 44px; border-radius: 4px; box-shadow: 0 12px 24px -14px rgba(28,51,36,.45); transform: rotate(-3deg); transition: transform .5s ease-out; cursor: zoom-in; }
+.theme-wsup .cs-shot:nth-child(even) { transform: rotate(2.5deg); }
+.theme-wsup .cs-shot:nth-child(3n) { transform: rotate(-1.5deg); }
+.theme-wsup .cs-shot:hover { transform: rotate(0) translateY(-4px); }
+.theme-wsup .cs-shot img { border-radius: 2px; aspect-ratio: 4 / 3; }
+.theme-wsup .cs-shot:hover img { transform: none; }
+.theme-wsup .cs-shot > span:last-child { position: absolute; left: 0; right: 0; bottom: 8px; padding: 0 12px; background: none; box-shadow: none; text-align: center;
+  font: 400 24px/1 'Reenie Beanie', cursive; color: #284732; text-transform: lowercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Story strip captions as handwritten notes */
+.theme-wsup .cs-story-card figcaption { font: 400 24px/1.1 'Reenie Beanie', cursive; text-transform: lowercase; color: #284732; opacity: 1; }
+.theme-wsup .cs-story-card figcaption span { font: 600 12px/1 var(--ui); letter-spacing: .08em; color: #7E9B85; opacity: 1; }
+.theme-wsup .cs-story-card img { border-radius: 24px; box-shadow: 0 12px 24px -14px rgba(28,51,36,.45); }
+
+/* Calm motion only */
+.theme-wsup .cs-reveal { transition-duration: .5s; transition-timing-function: ease-out; }
+.cs-shot .cs-ph { position: static; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 2px; box-shadow: none; }
+
+/* Browser frame for website previews: figure image { browser: 'heywsup.life' } */
+.cs-fig--browser { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(40,71,50,.12), 0 24px 48px -24px rgba(28,51,36,.45); }
+.cs-browser-bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: #F3F3EF; border-bottom: 1px solid rgba(40,71,50,.1); }
+.cs-browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: #D3DED5; }
+.cs-browser-bar span { flex: 0 1 320px; margin: 0 auto; padding: 5px 12px; border-radius: 999px; background: #fff; font: 500 12px/1 var(--ui); color: #557A5E; text-align: center; }
+.cs-fig--browser img { display: block; width: 100%; border-radius: 0; }
+
+/* Figure that links out (live website preview) */
+.cs-fig--link > a { position: relative; display: block; color: inherit; text-decoration: none; cursor: pointer; }
+.cs-fig--link video, .cs-fig--link img { display: block; width: 100%; }
+.cs-fig--link { transition: transform .5s ease-out, box-shadow .5s ease-out; }
+.cs-fig--link:hover { transform: translateY(-4px); }
+.cs-fig-visit { position: absolute; right: 20px; bottom: 20px; padding: 12px 18px; border-radius: 999px; background: #284732; color: #FFFEDF;
+  font: 600 14px/1 var(--ui); box-shadow: 0 12px 24px -14px rgba(28,51,36,.6); opacity: 0; transform: translateY(6px); transition: opacity .4s ease-out, transform .4s ease-out; }
+.cs-fig--link:hover .cs-fig-visit, .cs-fig--link a:focus-visible .cs-fig-visit { opacity: 1; transform: none; }
+@media (hover: none) { .cs-fig-visit { opacity: 1; transform: none; } }
+.theme-wsup .cs-shot span { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.theme-wsup .cs-fig[style*="max-width:360px"] .cs-ph { display: grid; place-items: center; aspect-ratio: 9 / 16; min-height: 0; border-radius: 24px; }
+
+/* Hero "What I did" list: numbered, two columns, left-aligned in a centred block */
+.cs-did { margin: 32px auto 0; max-width: 760px; padding: 24px 28px; border-radius: 24px; text-align: left; background: color-mix(in srgb, #fff 45%, transparent); box-shadow: inset 0 0 0 1px rgba(40,71,50,.1); }
+.cs-did ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.cs-did li { display: flex; gap: 12px; align-items: baseline; font: 400 15px/1.45 var(--ui); }
+.cs-did li span { flex: none; font: 600 12px/1 var(--ui); letter-spacing: .08em; opacity: .5; }
+.cs-did li strong { font-weight: 600; }
+.cs-did .cs-note { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(40,71,50,.1); }
+@media (max-width: 640px) { .cs-did ol { grid-template-columns: 1fr; } .cs-did { padding: 20px; } }
+
+/* ---------- W'supMate: device frames (professional, consistent) ----------
+   Thin near-black bezel, even radius, screen at its true 1170 × 2532 ratio, one tight shadow. */
+.theme-wsup .cs-phone {
+  aspect-ratio: auto; padding: clamp(5px, .45vw, 7px); border-radius: clamp(26px, 2.6vw, 40px);
+  background: #141414; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(20,38,25,.18), 0 1px 2px rgba(20,38,25,.12), 0 18px 36px -22px rgba(20,38,25,.55);
+}
+.theme-wsup .cs-phone img, .theme-wsup .cs-phone video { height: auto; aspect-ratio: 1170 / 2532; border-radius: clamp(21px, 2.15vw, 33px); object-fit: cover; }
+.theme-wsup .cs-phone .cs-ph { aspect-ratio: 1170 / 2532; height: auto; border-radius: clamp(21px, 2.15vw, 33px); }
+.theme-wsup .cs-showcase .cs-marquee .cs-phone { aspect-ratio: auto; background: #141414; }
+.theme-wsup .cs-ba-col--before .cs-phone { filter: none; opacity: .85; }
+
+/* Showcase strip: even row, calmer spacing, slower drift */
+.theme-wsup .cs-marquee-track { padding: 24px 0 48px; animation-duration: 180s; }
+.theme-wsup .cs-showcase .cs-marquee .cs-phone { margin-right: clamp(20px, 2vw, 32px); }
+.theme-wsup .cs-showcase .cs-phone.is-low { translate: none; }
+/* Polaroids sit straight (Ishan, 24 Dec) */
+.theme-wsup .cs-shot, .theme-wsup .cs-shot:nth-child(even), .theme-wsup .cs-shot:nth-child(3n) { transform: none; }
+.theme-wsup .cs-shot:hover { transform: translateY(-4px); }

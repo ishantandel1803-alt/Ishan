@@ -24,7 +24,24 @@
     (() => {
       const name = (new URLSearchParams(location.search).get('p') || 'project-one').replace(/[^a-z0-9-]/gi, '');
       const load = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; document.body.appendChild(s); };
-      load(`cases/${name}.js`, () => load('case.js', () => load('doodle-hand.js?v=2')));
+      load(`cases/${name}.js`, () => {
+        if (typeof CASE !== 'undefined' && CASE.back) { const a = document.querySelector('.cs-back'); a.href = CASE.back.href; a.querySelector('span').textContent = CASE.back.label; }
+        // Portfolio trails: ?from=<trail> sends the back link to that portfolio and ends each case on the next one
+        const TRAILS = {
+          fintech: { back: 'fintech.html#work', label: 'All fintech work',
+            order: ['zoth', 'aspora', 'propftx'], names: { zoth: 'Zoth', aspora: 'Aspora', propftx: 'PropFTX' } },
+        };
+        const trail = TRAILS[new URLSearchParams(location.search).get('from')];
+        if (typeof CASE !== 'undefined' && trail && trail.order.includes(name)) {
+          const a = document.querySelector('.cs-back'); a.href = trail.back; a.querySelector('span').textContent = trail.label;
+          const next = trail.order[trail.order.indexOf(name) + 1];
+          const end = CASE.blocks.find((b) => b.type === 'end');
+          if (end) end.cta = next
+            ? { label: `Next: ${trail.names[next]}`, href: `case.html?p=${next}&from=${new URLSearchParams(location.search).get('from')}` }
+            : { label: trail.label, href: trail.back };
+        }
+        load('case.js', () => load('doodle-hand.js?v=2'));
+      });
     })();
   </script>
 </body>
