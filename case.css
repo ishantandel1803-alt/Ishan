@@ -471,3 +471,6 @@ html.cs-loading { overflow: hidden; }
 /* Polaroids sit straight (Ishan, 24 Dec) */
 .theme-wsup .cs-shot, .theme-wsup .cs-shot:nth-child(even), .theme-wsup .cs-shot:nth-child(3n) { transform: none; }
 .theme-wsup .cs-shot:hover { transform: translateY(-4px); }
+
+/* No italics anywhere (Ishan, 29 Dec 2026). Accent words keep their colour, not the slant. */
+*, *::before, *::after { font-style: normal !important; }
